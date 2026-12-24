@@ -32,6 +32,7 @@ const RESEND = process.env.RESEND_API_KEY || "";
 const RFROM  = process.env.RESEND_FROM || "";
 const ADMIN  = process.env.ADMIN_NOTIFY_EMAIL || "";
 const BRAND  = process.env.AD_BRAND || "Córdoba Tours & More";
+const TAX_CODE = process.env.AD_TAX_CODE || "txcd_10000000";
 
 // canonical category value (stored) -> { display, tier }. Value must match the site's data-cat.
 const CATS = {
@@ -170,7 +171,7 @@ exports.handler = async (event) => {
         price_data: {
           currency: CURRENCY,
           unit_amount: amount,
-          product_data: { name: BRAND + " sponsorship — " + cat.d + " (" + cat.tier + ")", description: months + " month" + (months > 1 ? "s" : "") }
+          product_data: { name: BRAND + " sponsorship — " + cat.d + " (" + cat.tier + ")", description: months + " month" + (months > 1 ? "s" : "") , tax_code: TAX_CODE }
         }
       }],
       metadata: { table: "mtm", record: rec.id, category: catValue, tier: cat.tier, months: String(months), portalToken: portalToken },
